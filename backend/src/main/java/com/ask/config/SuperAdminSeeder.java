@@ -44,6 +44,12 @@ public class SuperAdminSeeder implements ApplicationRunner {
     @Override
     @Transactional
     public void run(ApplicationArguments args) {
+        // Check if super admin already exists before inserting
+        if (userRepository.existsByPhone("0000000000")) {
+            log.info("Super admin already exists, skipping seeding.");
+            return;
+        }
+
         // Skip if env vars not configured
         if (adminEmail == null || adminEmail.isBlank() || adminPassword == null || adminPassword.isBlank()) {
             log.warn("SUPER_ADMIN_EMAIL or SUPER_ADMIN_PASSWORD not set — skipping Super Admin creation.");
